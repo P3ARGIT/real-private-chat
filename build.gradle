@@ -1,0 +1,37 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    maven {
+        url = 'https://repo.runelite.net'
+        content { includeGroupByRegex('net\\.runelite.*') }
+    }
+    mavenCentral()
+}
+
+def runeLiteVersion = '1.13.9'
+
+dependencies {
+    compileOnly "net.runelite:client:${runeLiteVersion}"
+    testImplementation "net.runelite:client:${runeLiteVersion}"
+    testRuntimeOnly "net.runelite:jshell:${runeLiteVersion}"
+}
+
+group = 'com.friendsoverhead'
+version = '1.0.0'
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release.set(11)
+}
+
+tasks.register('run', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.friendsoverhead.FriendsOverheadDev'
+    workingDir = rootProject.file('.runelite-dev')
+    doFirst { workingDir.mkdirs() }
+    systemProperty 'user.home', workingDir.absolutePath
+    enableAssertions = true
+    args '--developer-mode', '--disable-telemetry'
+}
