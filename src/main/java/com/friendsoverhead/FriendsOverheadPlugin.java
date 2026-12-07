@@ -23,8 +23,7 @@ import okhttp3.OkHttpClient;
 @PluginDescriptor(
     name = "Real Private Chat",
     description = "Invite-only external chat for friends with a labeled overhead overlay",
-    tags = {"chat", "friends", "overhead"},
-    enabledByDefault = false
+    tags = {"chat", "friends", "overhead"}
 )
 public final class FriendsOverheadPlugin extends Plugin
 {
